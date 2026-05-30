@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+</head>
+<link rel="stylesheet" href="style.css">
+
+<body>
+
+    <div class="container">
+        <div class="box">
+            <h1>QR CODE GENERATOR</h1>
+
+            <input type="text" placeholder="enter" id="qrEntry">
+            <div class="image">
+                <img src="" alt="" id="qrimage">
+
+            </div>
+            <button onclick="qrcode()">Gererate</button>
+        </div>
+    </div>
+
+
+    <script>
+        const imgbox=document.getElementsByClassName("image")[0];
+        const entry=document.getElementById("qrEntry");
+        const qr=document.getElementById("qrimage");
+
+        function qrcode(){
+
+            qr.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + entry.value;
+
+            imgbox.classList.add("show-img");
+
+            
+
+
+        }
+
+        entry.addEventListener("keydown", function(e){
+
+            if(e.key==="Enter"){
+                qrcode();
+
+            }
+        })
+
+      
+
+
+        
+
+    </script>
+
+
+
+</body>
+
+</html>
